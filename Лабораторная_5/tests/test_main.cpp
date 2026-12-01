@@ -1,89 +1,106 @@
 #include <iostream>
+#include <fstream>
+#include <string>
+
 #include "LinearSystem.h"
 #include "Functions.h"
 
+// Загрузка и решение системы из файла
+template <typename T, std::size_t N>
+void readAndSolve(std::ifstream& file) {
+    std::array<std::array<T, N>, N> A{};
+    std::array<T, N> B{};
+
+    // Чтение матрицы и вектора
+    for (std::size_t i = 0; i < N; ++i) {
+        for (std::size_t j = 0; j < N; ++j) {
+            if (!(file >> A[i][j])) {
+                throw std::runtime_error(
+                    "Ошибка чтения матрицы"
+                );
+            }
+        }
+
+        if (!(file >> B[i])) {
+            throw std::runtime_error(
+                "Ошибка чтения вектора"
+            );
+        }
+    }
+
+    // Создание объекта
+    LinearSystem<T, N> system(A, B);
+
+    // Вывод системы
+    printSystem(system);
+
+    // Решение системы
+    auto result = solve(system);
+
+    // Вывод результата
+    for (std::size_t i = 0; i < N; ++i) {
+        std::cout << "x" << i + 1
+                  << " = " << result[i] << "\n";
+    }
+}
+
 int main() {
     try {
-        LinearSystem<double, 2> system1(
-            {{{2, 1}, {1, 3}}},
-            {5, 6}
-        );
+        std::ifstream file("data/systems.txt");
 
-        LinearSystem<double, 3> system2(
-            {{{2, 1, -1},
-              {-3, -1, 2},
-              {-2, 1, 2}}},
-            {8, -11, -3}
-        );
-
-        LinearSystem<float, 3> system3(
-            {{{2, 1, -1},
-              {-3, -1, 2},
-              {-2, 1, 2}}},
-            {8, -11, -3}
-        );
-
-        std::cout << "1. Система double, 2\n";
-        printSystem(system1);
-
-        auto result1 = solve(system1);
-
-        for (std::size_t i = 0; i < result1.size(); ++i) {
-            std::cout << "x" << i + 1
-                      << " = " << result1[i] << "\n";
+        if (!file.is_open()) {
+            throw std::runtime_error(
+                "Не удалось открыть data/systems.txt"
+            );
         }
 
-        std::cout << "\n2. Система double, 3\n";
-        printSystem(system2);
+        std::size_t count;
 
-        auto result2 = solve(system2);
-
-        for (std::size_t i = 0; i < result2.size(); ++i) {
-            std::cout << "x" << i + 1
-                      << " = " << result2[i] << "\n";
+        if (!(file >> count) || count != 10) {
+            throw std::runtime_error(
+                "В файле должно быть 10 систем"
+            );
         }
 
-        std::cout << "\n3. Система float, 3\n";
-        printSystem(system3);
+        std::cout << "================================\n";
+        std::cout << "Решение СЛАУ из файла\n";
+        std::cout << "================================\n";
 
-        auto result3 = solve(system3);
+        for (std::size_t i = 0; i < count; ++i) {
+            std::string type;
+            std::size_t size;
 
-        for (std::size_t i = 0; i < result3.size(); ++i) {
-            std::cout << "x" << i + 1
-                      << " = " << result3[i] << "\n";
+            if (!(file >> type >> size)) {
+                throw std::runtime_error(
+                    "Ошибка чтения типа системы"
+                );
+            }
+
+            std::cout << "\nСистема №" << i + 1
+                      << " (" << type
+                      << ", " << size << ")\n";
+
+            if (type == "double" && size == 2) {
+                readAndSolve<double, 2>(file);
+            }
+            else if (type == "double" && size == 3) {
+                readAndSolve<double, 3>(file);
+            }
+            else if (type == "float" && size == 3) {
+                readAndSolve<float, 3>(file);
+            }
+            else {
+                throw std::runtime_error(
+                    "Неподдерживаемый тип системы"
+                );
+            }
         }
 
-        std::cout << "\n4. Дружественная функция\n";
+        file.close();
 
-        std::cout << "До умножения:\n";
-        printSystem(system1);
-
-        scaleEquation(system1, 0, 2.0);
-
-        std::cout << "\nПосле умножения первой строки на 2:\n";
-        printSystem(system1);
-
-        auto result4 = solve(system1);
-
-        for (std::size_t i = 0; i < result4.size(); ++i) {
-            std::cout << "x" << i + 1
-                      << " = " << result4[i] << "\n";
-        }
-
-        std::cout << "\n5. Умножение строки системы double, 3\n";
-
-        scaleEquation(system2, 0, 3.0);
-        printSystem(system2);
-
-        auto result5 = solve(system2);
-
-        for (std::size_t i = 0; i < result5.size(); ++i) {
-            std::cout << "x" << i + 1
-                      << " = " << result5[i] << "\n";
-        }
-
-        // Проверка статических счётчиков
-        std::cout << "\n6. Статистика решённых систем\n";
+        std::cout << "\n================================\n";
+        std::cout << "Статистика решённых систем\n";
+        std::cout << "================================\n";
 
         std::cout << "double, 2: "
                   << LinearSystem<double, 2>::getTotalSystemsSolved()
