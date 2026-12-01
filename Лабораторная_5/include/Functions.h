@@ -1,10 +1,21 @@
+/**
+ * @file Functions.h
+ * @brief Глобальные шаблонные функции для работы с СЛАУ.
+ */
+
 #ifndef FUNCTIONS_H
 #define FUNCTIONS_H
 
 #include <iostream>
 #include "LinearSystem.h"
 
-// Глобальная шаблонная функция решения системы
+/**
+ * @brief Решает систему методом Гаусса.
+ * @tparam T Тип данных.
+ * @tparam N Размер системы.
+ * @param system Решаемая система уравнений.
+ * @return Массив найденных неизвестных.
+ */
 template <typename T, std::size_t N>
 std::array<T, N> solve(const LinearSystem<T, N>& system) {
     std::cout << "Используется метод Гаусса\n";
@@ -12,7 +23,14 @@ std::array<T, N> solve(const LinearSystem<T, N>& system) {
     return system.solve();
 }
 
-// Явная специализация функции
+/**
+ * @brief Явная специализация функции решения.
+ *
+ * Использует метод Крамера для LinearSystem<double, 3>.
+ *
+ * @param system Решаемая система уравнений.
+ * @return Массив из трёх неизвестных.
+ */
 template <>
 inline std::array<double, 3> solve<double, 3>(
     const LinearSystem<double, 3>& system
@@ -22,7 +40,12 @@ inline std::array<double, 3> solve<double, 3>(
     return system.solve();
 }
 
-// Вывод системы уравнений
+/**
+ * @brief Выводит систему уравнений в консоль.
+ * @tparam T Тип данных.
+ * @tparam N Размер системы.
+ * @param system Выводимая система уравнений.
+ */
 template <typename T, std::size_t N>
 void printSystem(const LinearSystem<T, N>& system) {
     const auto& A = system.getMatrix();
@@ -37,7 +60,21 @@ void printSystem(const LinearSystem<T, N>& system) {
     }
 }
 
-// Дружественная шаблонная функция
+/**
+ * @brief Умножает выбранное уравнение на число.
+ *
+ * Изменяет коэффициенты матрицы и свободный член.
+ * При ненулевом множителе математическое решение
+ * системы сохраняется.
+ *
+ * @tparam T Тип данных.
+ * @tparam N Размер системы.
+ * @param system Изменяемая система.
+ * @param eqIndex Индекс уравнения, начиная с нуля.
+ * @param factor Множитель.
+ * @throws std::out_of_range При неправильном индексе.
+ * @throws std::invalid_argument При недопустимом множителе.
+ */
 template <typename T, std::size_t N>
 void scaleEquation(
     LinearSystem<T, N>& system,

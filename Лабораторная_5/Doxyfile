@@ -1,0 +1,33 @@
+PROJECT_NAME           = "Решение систем линейных алгебраических уравнений"
+PROJECT_NUMBER         = "1.0"
+PROJECT_BRIEF          = "Лабораторная работа №5. Вариант 3"
+
+OUTPUT_LANGUAGE        = Russian
+OUTPUT_DIRECTORY       = docs
+
+INPUT                  = include tests
+INPUT_ENCODING         = UTF-8
+
+FILE_PATTERNS          = *.h *.tpp *.cpp
+EXTENSION_MAPPING      = tpp=C++
+RECURSIVE              = YES
+
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = NO
+
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = YES
+
+HAVE_DOT               = YES
+UML_LOOK               = YES
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+
+QUIET                  = YES
