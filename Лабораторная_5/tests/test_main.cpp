@@ -53,7 +53,6 @@ int main() {
                       << " = " << result3[i] << "\n";
         }
 
-        // Проверка дружественной функции
         std::cout << "\n4. Дружественная функция\n";
 
         std::cout << "До умножения:\n";
@@ -71,7 +70,6 @@ int main() {
                       << " = " << result4[i] << "\n";
         }
 
-        // Проверка дружественной функции для специализации
         std::cout << "\n5. Умножение строки системы double, 3\n";
 
         scaleEquation(system2, 0, 3.0);
@@ -83,6 +81,27 @@ int main() {
             std::cout << "x" << i + 1
                       << " = " << result5[i] << "\n";
         }
+
+        // Проверка статических счётчиков
+        std::cout << "\n6. Статистика решённых систем\n";
+
+        std::cout << "double, 2: "
+                  << LinearSystem<double, 2>::getTotalSystemsSolved()
+                  << "\n";
+
+        std::cout << "double, 3: "
+                  << LinearSystem<double, 3>::getTotalSystemsSolved()
+                  << "\n";
+
+        std::cout << "float, 3: "
+                  << LinearSystem<float, 3>::getTotalSystemsSolved()
+                  << "\n";
+
+        std::cout << "Всего успешных решений: "
+                  << LinearSystem<double, 2>::getTotalSystemsSolved()
+                   + LinearSystem<double, 3>::getTotalSystemsSolved()
+                   + LinearSystem<float, 3>::getTotalSystemsSolved()
+                  << "\n";
     }
     catch (const std::exception& error) {
         std::cerr << "Ошибка: " << error.what() << "\n";

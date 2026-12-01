@@ -27,10 +27,11 @@ std::array<T, N> LinearSystem<T, N>::solve() const {
 
     std::array<T, N> result{};
 
-    // Прямой ход
+    // Прямой ход метода Гаусса
     for (std::size_t i = 0; i < N; ++i) {
         std::size_t maxRow = i;
 
+        // Поиск максимального элемента в столбце
         for (std::size_t j = i + 1; j < N; ++j) {
             if (std::abs(matrix[j][i]) >
                 std::abs(matrix[maxRow][i])) {
@@ -38,6 +39,7 @@ std::array<T, N> LinearSystem<T, N>::solve() const {
             }
         }
 
+        // Проверка ведущего элемента
         if (std::abs(matrix[maxRow][i]) <=
             std::numeric_limits<T>::epsilon()) {
             throw std::runtime_error(
@@ -45,9 +47,11 @@ std::array<T, N> LinearSystem<T, N>::solve() const {
             );
         }
 
+        // Перестановка строк
         std::swap(matrix[i], matrix[maxRow]);
         std::swap(vector[i], vector[maxRow]);
 
+        // Исключение неизвестных
         for (std::size_t j = i + 1; j < N; ++j) {
             T factor = matrix[j][i] / matrix[i][i];
 
@@ -59,7 +63,7 @@ std::array<T, N> LinearSystem<T, N>::solve() const {
         }
     }
 
-    // Обратный ход
+    // Обратный ход метода Гаусса
     for (std::size_t i = N; i > 0; --i) {
         std::size_t row = i - 1;
 
@@ -71,6 +75,9 @@ std::array<T, N> LinearSystem<T, N>::solve() const {
 
         result[row] = sum / matrix[row][row];
     }
+
+    // Увеличение счётчика успешно решённых систем
+    ++totalSystemsSolved;
 
     return result;
 }
@@ -121,7 +128,7 @@ LinearSystem<double, 3>::solve() const {
     auto matrix = A;
     auto vector = B;
 
-    // Нормализация строк для проверки определителя
+    // Нормализация строк
     for (std::size_t i = 0; i < 3; ++i) {
         double scale = 0.0;
 
@@ -144,6 +151,7 @@ LinearSystem<double, 3>::solve() const {
         vector[i] /= scale;
     }
 
+    // Определитель исходной матрицы
     double detA = determinant(matrix);
 
     if (std::abs(detA) <=
@@ -155,16 +163,20 @@ LinearSystem<double, 3>::solve() const {
 
     std::array<double, 3> result{};
 
+    // Вычисление неизвестных
     for (std::size_t i = 0; i < 3; ++i) {
         auto modifiedMatrix = matrix;
 
-        // Заменяем столбец вектором свободных членов
+        // Замена столбца вектором свободных членов
         for (std::size_t j = 0; j < 3; ++j) {
             modifiedMatrix[j][i] = vector[j];
         }
 
         result[i] = determinant(modifiedMatrix) / detA;
     }
+
+    // Увеличение счётчика успешно решённых систем
+    ++totalSystemsSolved;
 
     return result;
 }

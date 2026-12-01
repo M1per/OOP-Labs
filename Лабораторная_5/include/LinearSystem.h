@@ -34,6 +34,8 @@ private:
     std::array<std::array<T, N>, N> A{};
     std::array<T, N> B{};
 
+    inline static std::size_t totalSystemsSolved = 0;
+
 public:
     LinearSystem() = default;
 
@@ -48,6 +50,10 @@ public:
 
     std::array<T, N> solve() const;
 
+    static std::size_t getTotalSystemsSolved() {
+        return totalSystemsSolved;
+    }
+
     friend void scaleEquation<T, N>(
         LinearSystem<T, N>& system,
         std::size_t eqIndex,
@@ -61,6 +67,8 @@ class LinearSystem<double, 3> {
 private:
     std::array<std::array<double, 3>, 3> A{};
     std::array<double, 3> B{};
+
+    inline static std::size_t totalSystemsSolved = 0;
 
     static double determinant(
         const std::array<std::array<double, 3>, 3>& matrix
@@ -79,6 +87,10 @@ public:
     const std::array<double, 3>& getVector() const;
 
     std::array<double, 3> solve() const;
+
+    static std::size_t getTotalSystemsSolved() {
+        return totalSystemsSolved;
+    }
 
     friend void scaleEquation<double, 3>(
         LinearSystem<double, 3>& system,
