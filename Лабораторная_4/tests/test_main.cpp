@@ -18,7 +18,7 @@ const int MAX_INSTRUMENTS = 20;
 // Загрузка инструментов из файла.
 int loadInstruments(
     const std::string& filename,
-    MusicalInstrument* instruments[],
+    MusicalInstrument** instruments,
     int capacity
 ) {
     std::ifstream file(filename);
@@ -94,7 +94,7 @@ int loadInstruments(
 
 // Демонстрация полиморфизма.
 void testPolymorphism(
-    MusicalInstrument* instruments[],
+    MusicalInstrument** instruments,
     int count
 ) {
     std::cout << "\n========== ПОЛИМОРФИЗМ ==========\n";
@@ -110,7 +110,7 @@ void testPolymorphism(
 
 // Проверка электронных возможностей.
 void testElectronicDevices(
-    MusicalInstrument* instruments[],
+    MusicalInstrument** instruments,
     int count
 ) {
     std::cout << "\n========== ЭЛЕКТРОННЫЕ УСТРОЙСТВА ==========\n";
