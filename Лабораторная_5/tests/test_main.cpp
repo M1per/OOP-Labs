@@ -20,5 +20,20 @@ int main() {
         std::cout << "| " << B[i] << "\n";
     }
 
+    try {
+        auto result = system.solve();
+
+        std::cout << "\nРешение методом Гаусса:\n";
+
+        for (std::size_t i = 0; i < result.size(); ++i) {
+            std::cout << "x" << i + 1
+                      << " = " << result[i] << "\n";
+        }
+    }
+    catch (const std::exception& error) {
+        std::cerr << "Ошибка: " << error.what() << "\n";
+        return 1;
+    }
+
     return 0;
 }

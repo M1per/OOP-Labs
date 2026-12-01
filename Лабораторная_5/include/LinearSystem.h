@@ -4,6 +4,10 @@
 #include <array>
 #include <cstddef>
 #include <type_traits>
+#include <cmath>
+#include <stdexcept>
+#include <utility>
+#include <limits>
 
 template <typename T, std::size_t N>
 class LinearSystem {
@@ -28,6 +32,8 @@ public:
     const std::array<std::array<T, N>, N>& getMatrix() const;
 
     const std::array<T, N>& getVector() const;
+
+    std::array<T, N> solve() const;
 };
 
 #include "LinearSystem.tpp"
