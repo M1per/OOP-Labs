@@ -9,6 +9,7 @@
 #include <utility>
 #include <limits>
 
+// Основной шаблонный класс
 template <typename T, std::size_t N>
 class LinearSystem {
     static_assert(std::is_floating_point_v<T>,
@@ -34,6 +35,32 @@ public:
     const std::array<T, N>& getVector() const;
 
     std::array<T, N> solve() const;
+};
+
+// Полная специализация для double и размера 3
+template <>
+class LinearSystem<double, 3> {
+private:
+    std::array<std::array<double, 3>, 3> A{};
+    std::array<double, 3> B{};
+
+    static double determinant(
+        const std::array<std::array<double, 3>, 3>& matrix
+    );
+
+public:
+    LinearSystem() = default;
+
+    LinearSystem(
+        const std::array<std::array<double, 3>, 3>& matrix,
+        const std::array<double, 3>& vector
+    );
+
+    const std::array<std::array<double, 3>, 3>& getMatrix() const;
+
+    const std::array<double, 3>& getVector() const;
+
+    std::array<double, 3> solve() const;
 };
 
 #include "LinearSystem.tpp"
