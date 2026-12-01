@@ -12,7 +12,7 @@ std::array<T, N> solve(const LinearSystem<T, N>& system) {
     return system.solve();
 }
 
-// Явная специализация функции для double, 3
+// Явная специализация функции
 template <>
 inline std::array<double, 3> solve<double, 3>(
     const LinearSystem<double, 3>& system
@@ -22,7 +22,7 @@ inline std::array<double, 3> solve<double, 3>(
     return system.solve();
 }
 
-// Глобальная шаблонная функция вывода системы
+// Вывод системы уравнений
 template <typename T, std::size_t N>
 void printSystem(const LinearSystem<T, N>& system) {
     const auto& A = system.getMatrix();
@@ -35,6 +35,32 @@ void printSystem(const LinearSystem<T, N>& system) {
 
         std::cout << "| " << B[i] << "\n";
     }
+}
+
+// Дружественная шаблонная функция
+template <typename T, std::size_t N>
+void scaleEquation(
+    LinearSystem<T, N>& system,
+    std::size_t eqIndex,
+    T factor
+) {
+    if (eqIndex >= N) {
+        throw std::out_of_range(
+            "Некорректный номер уравнения"
+        );
+    }
+
+    if (factor == T{0} || !std::isfinite(factor)) {
+        throw std::invalid_argument(
+            "Недопустимый множитель"
+        );
+    }
+
+    for (std::size_t j = 0; j < N; ++j) {
+        system.A[eqIndex][j] *= factor;
+    }
+
+    system.B[eqIndex] *= factor;
 }
 
 #endif

@@ -23,9 +23,7 @@ int main() {
             {8, -11, -3}
         );
 
-        // Первая система
         std::cout << "1. Система double, 2\n";
-
         printSystem(system1);
 
         auto result1 = solve(system1);
@@ -35,9 +33,7 @@ int main() {
                       << " = " << result1[i] << "\n";
         }
 
-        // Вторая система
         std::cout << "\n2. Система double, 3\n";
-
         printSystem(system2);
 
         auto result2 = solve(system2);
@@ -47,9 +43,7 @@ int main() {
                       << " = " << result2[i] << "\n";
         }
 
-        // Третья система
         std::cout << "\n3. Система float, 3\n";
-
         printSystem(system3);
 
         auto result3 = solve(system3);
@@ -57,6 +51,37 @@ int main() {
         for (std::size_t i = 0; i < result3.size(); ++i) {
             std::cout << "x" << i + 1
                       << " = " << result3[i] << "\n";
+        }
+
+        // Проверка дружественной функции
+        std::cout << "\n4. Дружественная функция\n";
+
+        std::cout << "До умножения:\n";
+        printSystem(system1);
+
+        scaleEquation(system1, 0, 2.0);
+
+        std::cout << "\nПосле умножения первой строки на 2:\n";
+        printSystem(system1);
+
+        auto result4 = solve(system1);
+
+        for (std::size_t i = 0; i < result4.size(); ++i) {
+            std::cout << "x" << i + 1
+                      << " = " << result4[i] << "\n";
+        }
+
+        // Проверка дружественной функции для специализации
+        std::cout << "\n5. Умножение строки системы double, 3\n";
+
+        scaleEquation(system2, 0, 3.0);
+        printSystem(system2);
+
+        auto result5 = solve(system2);
+
+        for (std::size_t i = 0; i < result5.size(); ++i) {
+            std::cout << "x" << i + 1
+                      << " = " << result5[i] << "\n";
         }
     }
     catch (const std::exception& error) {

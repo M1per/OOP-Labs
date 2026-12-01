@@ -9,6 +9,18 @@
 #include <utility>
 #include <limits>
 
+// Предварительное объявление класса
+template <typename T, std::size_t N>
+class LinearSystem;
+
+// Предварительное объявление дружественной функции
+template <typename T, std::size_t N>
+void scaleEquation(
+    LinearSystem<T, N>& system,
+    std::size_t eqIndex,
+    T factor
+);
+
 // Основной шаблонный класс
 template <typename T, std::size_t N>
 class LinearSystem {
@@ -35,9 +47,15 @@ public:
     const std::array<T, N>& getVector() const;
 
     std::array<T, N> solve() const;
+
+    friend void scaleEquation<T, N>(
+        LinearSystem<T, N>& system,
+        std::size_t eqIndex,
+        T factor
+    );
 };
 
-// Полная специализация для double и размера 3
+// Полная специализация для double, 3
 template <>
 class LinearSystem<double, 3> {
 private:
@@ -61,6 +79,12 @@ public:
     const std::array<double, 3>& getVector() const;
 
     std::array<double, 3> solve() const;
+
+    friend void scaleEquation<double, 3>(
+        LinearSystem<double, 3>& system,
+        std::size_t eqIndex,
+        double factor
+    );
 };
 
 #include "LinearSystem.tpp"
